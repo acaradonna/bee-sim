@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=64", "setuptools-scm"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bee-sim"
+version = "0.0.1"
+description = "High-fidelity honey bee behavior simulator"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{name = "acaradonna"}]
+license = {text = "MIT"}
+keywords = ["simulation", "agent-based", "bees", "honeybee", "ecology"]
+dependencies = [
+  "numpy>=1.24",
+  "scipy>=1.10",
+  "pydantic>=2",
+  "networkx>=3",
+  "pyyaml>=6",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8",
+  "pytest-cov",
+  "hypothesis>=6",
+  "black",
+  "ruff",
+  "mypy",
+  "pandas>=2",
+  "matplotlib>=3",
+]
+accelerate = ["numba>=0.59"]
+ui = ["pygame>=2.5"]
+
+[project.entry-points."bee_sim.plugins"]
+# third-party plugins can register via this group
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+select = ["E", "F", "I", "UP", "B"]
+ignore = []
+
+[tool.black]
+line-length = 100

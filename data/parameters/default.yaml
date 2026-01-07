@@ -1,0 +1,14 @@
+# Parameter set: default (placeholder; values to be literature-sourced)
+bee:
+  basal_metabolic_rate_per_s: 0.001   # energy units per second
+  max_energy: 1.0
+  flight_speed_mps: 5.0
+  waggle_angle_noise_deg: 10.0
+
+colony:
+  initial_bees: 1000
+
+environment:
+  width_m: 2000
+  height_m: 2000
+  mean_temperature_c: 25.0
